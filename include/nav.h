@@ -8,7 +8,7 @@ void driveTo(double dist_in, double timeout_ms = 1200, double max_v = 10.0,
 void moveToPoint(double x, double y, int dir = 1, double timeout_ms = 1600, double max_v = 10.0);
 
 void curveTo(double x, double y, int dir = 1, double timeout_ms = 1500, double max_v = 10.0,
-             bool (*early_stop)() = nullptr);
+             bool (*early_stop)() = nullptr, double min_v = 0.0);
 
 // side: -1 left, +1 right
 void arcTo(double heading_deg, double radius_in = 0.0, int side = -1,

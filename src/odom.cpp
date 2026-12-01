@@ -13,6 +13,7 @@ double odom_speed = 0.0;
 static bool odom_started = false;
 static bool pose_reset = false;
 static bool contact_detected = false;
+static int contact_cnt = 0;
 
 double vertTrackerIn() {
     if (using_vert_tracker && vert_tracker.installed()) {
@@ -51,7 +52,8 @@ static int odomLoop() {
 
         double dv = cur_v - prev_v;
         double dh_in = cur_h - prev_h;
-        double d_deg = wrapAngle(cur_deg - prev_deg);
+        double old_deg = prev_deg;
+        double d_deg = wrapAngle(cur_deg - old_deg);
 
         prev_v = cur_v;
         prev_h = cur_h;
@@ -61,10 +63,15 @@ static int odomLoop() {
         double v_pod = fabs(dv / dt);
         double cmd_v = (fabs(left_chassis.voltage(volt)) + fabs(right_chassis.voltage(volt))) * 0.5;
 
-        contact_detected = (cmd_v > 4.0) && (v_pod < 0.15);
+        if ((cmd_v > 4.0) && (v_pod < 0.15)) {
+            if (contact_cnt < 3) contact_cnt++;
+        } else {
+            contact_cnt = 0;
+        }
+        contact_detected = (contact_cnt >= 3);
 
         double dh = degToRad(d_deg);
-        double prev_rad = degToRad(prev_deg);
+        double prev_rad = degToRad(old_deg);
 
         double sinc = (fabs(dh) < 0.01) ? (1.0 - dh * dh / 24.0) : (sin(dh * 0.5) / (dh * 0.5));
         double half_sin = 2.0 * sin(dh * 0.5);
@@ -154,3 +161,43 @@ bool isNear(double x, double y, double radius_in) {
     return distTo(x, y) <= radius_in;
 }
 
+
+bool wallReset(distance& s, double off, double beam_deg, double max_jump) {
+    if (!s.installed() || !s.isObjectDetected()) return false;
+    if (fabs(imu.gyroRate(zaxis, dps)) > 15.0 || odom_speed > 1.0) return false;
+
+    double d = s.objectDistance(inches);
+    if (d < 1.0 || d > 78.0) return false;
+
+    double h = degToRad(imuHeading());
+    double b = h + degToRad(beam_deg);
+    double bx = sin(b);
+    double by = cos(b);
+    if (fmin(fabs(bx), fabs(by)) / fmax(fabs(bx), fabs(by)) > tan(degToRad(20.0))) return false;
+
+    double gx = off * bx;
+    double gy = off * by;
+
+    if (fabs(bx) > fabs(by)) {
+        double x = copysign(70.5, bx) - d * bx - gx;
+        if (fabs(x - x_pos) > max_jump) return false;
+        setX(x);
+    } else {
+        double y = (by > 0.0 ? 141.0 : 0.0) - d * by - gy;
+        if (fabs(y - y_pos) > max_jump) return false;
+        setY(y);
+    }
+    return true;
+}
+
+bool resetFront() { return wallReset(dist_front, dist_front_off, 0.0); }
+bool resetBack() { return wallReset(dist_back, dist_back_off, 180.0); }
+bool resetLeft() { return wallReset(dist_left, dist_left_off, 270.0); }
+bool resetRight() { return wallReset(dist_right, dist_right_off, 90.0); }
+
+void resetFromWalls() {
+    resetFront();
+    resetRight();
+    resetBack();
+    resetLeft();
+}

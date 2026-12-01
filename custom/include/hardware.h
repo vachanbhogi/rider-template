@@ -22,6 +22,10 @@ extern motor_group right_chassis;
 extern inertial imu;
 extern rotation horiz_tracker;
 extern rotation vert_tracker;
+extern distance dist_front;
+extern distance dist_back;
+extern distance dist_left;
+extern distance dist_right;
 
 // example mech - lift
 extern motor lift_left;
@@ -40,3 +44,6 @@ extern double horiz_tracker_diam;
 extern double horiz_tracker_offset;
 extern double vert_tracker_diam;
 extern double vert_tracker_offset;
+
+// sensor offset from center (in)
+extern double dist_front_off, dist_back_off, dist_left_off, dist_right_off;

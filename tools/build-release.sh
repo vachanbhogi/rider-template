@@ -1,7 +1,7 @@
 #!/bin/sh
 # Builds Rider.zip, the zip teams download from Releases. It has every file git would commit
 # (tracked, or new and not ignored) except the repo-only ones below, plus tools/rider-files.txt: the
-# list of RW's files that tools/update.sh and tools/update.ps1 use to update a project.
+# list of Rider's files that tools/update.sh and tools/update.ps1 use to update a project.
 # .github/workflows/release.yml runs this for every release. To run it yourself:
 #   sh tools/build-release.sh 4.1.0                    writes build/Rider.zip
 #   sh tools/build-release.sh 4.1.0 out.zip            writes out.zip
@@ -73,7 +73,7 @@ fi
 mkdir -p "$files/tools"
 {
   echo "# Rider $version"
-  echo "# RW's own files in this version. tools/update.sh and tools/update.ps1 use this list to update"
+  echo "# Rider's own files in this version. tools/update.sh and tools/update.ps1 use this list to update"
   echo "# a project: they replace these files and leave everything else alone. Each line is a file's"
   echo "# SHA-256 (ignoring CR characters, so Windows line endings don't count as a change) and its path."
   (cd "$files" && find . -type f | sed 's|^\./||' | sort) | while IFS= read -r path; do
@@ -87,4 +87,4 @@ mkdir -p "$(dirname "$out")"
 rm -f "$out"
 (cd "$files" && zip -q -X -r "$out" .)
 count=$(grep -c -v '^#' "$files/tools/rider-files.txt" || true)
-echo "Wrote $out (Rider $version, $count RW files)"
+echo "Wrote $out (Rider $version, $count Rider files)"
