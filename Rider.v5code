@@ -1,58 +1,187 @@
 {
-    "title": "Rider",
-    "description": "VEX V5 Template by 2715N",
-    "icon": "USER921x.bmp",
-    "version": "23.09.1216",
-    "sdk": "",
-    "language": "cpp",
-    "competition": true,
-    "files": [
-        {
-            "name": "include/vex.h",
-            "type": "File",
-            "specialType": ""
-        },
-        {
-            "name": "makefile",
-            "type": "File",
-            "specialType": ""
-        },
-        {
-            "name": "src/main.cpp",
-            "type": "File",
-            "specialType": ""
-        },
-        {
-            "name": "vex/mkenv.mk",
-            "type": "File",
-            "specialType": ""
-        },
-        {
-            "name": "vex/mkrules.mk",
-            "type": "File",
-            "specialType": ""
-        },
-        {
-            "name": "include",
-            "type": "Directory"
-        },
-        {
-            "name": "src",
-            "type": "Directory"
-        },
-        {
-            "name": "vex",
-            "type": "Directory"
-        }
-    ],
-    "device": {
-        "slot": 1,
-        "uid": "276-4810",
-        "options": {}
+  "title": "Rider",
+  "description": "VEX V5 Template by 2715N",
+  "icon": "USER921x.bmp",
+  "version": "23.09.1216",
+  "sdk": "",
+  "language": "cpp",
+  "competition": true,
+  "files": [
+    {
+      "name": "custom/include/autons.h",
+      "type": "File",
+      "specialType": ""
     },
-    "isExpertMode": true,
-    "isExpertModeRC": false,
-    "isVexFileImport": false,
-    "robotconfig": [],
-    "neverUpdate": null
+    {
+      "name": "custom/include/controls.h",
+      "type": "File",
+      "specialType": ""
+    },
+    {
+      "name": "custom/include/gains.h",
+      "type": "File",
+      "specialType": ""
+    },
+    {
+      "name": "custom/include/hardware.h",
+      "type": "File",
+      "specialType": ""
+    },
+    {
+      "name": "custom/include/mechs.h",
+      "type": "File",
+      "specialType": ""
+    },
+    {
+      "name": "custom/include/mechs/lift.h",
+      "type": "File",
+      "specialType": ""
+    },
+    {
+      "name": "custom/include/screen.h",
+      "type": "File",
+      "specialType": ""
+    },
+    {
+      "name": "custom/src/autons.cpp",
+      "type": "File",
+      "specialType": ""
+    },
+    {
+      "name": "custom/src/autons/forward24.cpp",
+      "type": "File",
+      "specialType": ""
+    },
+    {
+      "name": "custom/src/controls.cpp",
+      "type": "File",
+      "specialType": ""
+    },
+    {
+      "name": "custom/src/hardware.cpp",
+      "type": "File",
+      "specialType": ""
+    },
+    {
+      "name": "custom/src/mechs/lift.cpp",
+      "type": "File",
+      "specialType": ""
+    },
+    {
+      "name": "custom/src/screen.cpp",
+      "type": "File",
+      "specialType": ""
+    },
+    {
+      "name": "include/chassis.h",
+      "type": "File",
+      "specialType": ""
+    },
+    {
+      "name": "include/driver.h",
+      "type": "File",
+      "specialType": ""
+    },
+    {
+      "name": "include/nav.h",
+      "type": "File",
+      "specialType": ""
+    },
+    {
+      "name": "include/odom.h",
+      "type": "File",
+      "specialType": ""
+    },
+    {
+      "name": "include/vex.h",
+      "type": "File",
+      "specialType": ""
+    },
+    {
+      "name": "makefile",
+      "type": "File",
+      "specialType": ""
+    },
+    {
+      "name": "src/chassis.cpp",
+      "type": "File",
+      "specialType": ""
+    },
+    {
+      "name": "src/driver.cpp",
+      "type": "File",
+      "specialType": ""
+    },
+    {
+      "name": "src/main.cpp",
+      "type": "File",
+      "specialType": ""
+    },
+    {
+      "name": "src/nav.cpp",
+      "type": "File",
+      "specialType": ""
+    },
+    {
+      "name": "src/odom.cpp",
+      "type": "File",
+      "specialType": ""
+    },
+    {
+      "name": "vex/mkenv.mk",
+      "type": "File",
+      "specialType": ""
+    },
+    {
+      "name": "vex/mkrules.mk",
+      "type": "File",
+      "specialType": ""
+    },
+    {
+      "name": "custom",
+      "type": "Directory"
+    },
+    {
+      "name": "custom/include",
+      "type": "Directory"
+    },
+    {
+      "name": "custom/include/mechs",
+      "type": "Directory"
+    },
+    {
+      "name": "custom/src",
+      "type": "Directory"
+    },
+    {
+      "name": "custom/src/autons",
+      "type": "Directory"
+    },
+    {
+      "name": "custom/src/mechs",
+      "type": "Directory"
+    },
+    {
+      "name": "include",
+      "type": "Directory"
+    },
+    {
+      "name": "src",
+      "type": "Directory"
+    },
+    {
+      "name": "vex",
+      "type": "Directory"
+    }
+  ],
+  "device": {
+    "slot": 1,
+    "uid": "276-4810",
+    "options": {}
+  },
+  "isExpertMode": true,
+  "isExpertModeRC": false,
+  "isVexFileImport": false,
+  "robotconfig": [],
+  "neverUpdate": null
 }

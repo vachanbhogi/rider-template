@@ -21,3 +21,12 @@ bool odomIsContactDetected();
 double distTo(double x, double y);
 double angleTo(double x, double y);
 bool isNear(double x, double y, double radius_in);
+
+// beam_deg: 0 front, 90 right, 180 back, 270 left
+bool wallReset(distance& s, double off, double beam_deg, double max_jump = 3.0);
+
+bool resetFront();
+bool resetBack();
+bool resetLeft();
+bool resetRight();
+void resetFromWalls();

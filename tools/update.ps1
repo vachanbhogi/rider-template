@@ -4,8 +4,8 @@
 # In VS Code you can also run it from Terminal > Run Task > Update Rider.
 # tools/update.sh does the same on Mac and Linux, and the two should stay in step.
 #
-# It replaces RW's own files (listed in tools/rider-files.txt) and leaves everything else alone:
-# custom/, your .vscode settings, and any files you added. If you changed one of RW's files,
+# It replaces Rider's own files (listed in tools/rider-files.txt) and leaves everything else alone:
+# custom/, your .vscode settings, and any files you added. If you changed one of Rider's files,
 # your copy is saved in rider-backup/ before it's replaced.
 #
 # After downloading, it runs the new release's copy of this script to do the update, so changes
@@ -179,7 +179,7 @@ function Invoke-Apply([string]$ReleaseDir, [string]$ProjectDir) {
     exit 0
   }
 
-  # The project's copies of RW's files right now
+  # The project's copies of Rider's files right now
   $current = New-Object 'System.Collections.Generic.Dictionary[string,string]'
   foreach ($path in @($new.Files.Keys) + @($oldFiles.Keys)) {
     $file = Join-RiderPath $ProjectDir $path
@@ -188,7 +188,7 @@ function Invoke-Apply([string]$ReleaseDir, [string]$ProjectDir) {
     }
   }
 
-  # What to do with each file. A copy that matches the old version is RW's, so it's replaced
+  # What to do with each file. A copy that matches the old version is Rider's, so it's replaced
   # (or removed) as is; anything else is saved to rider-backup first. Removals go first, so a file
   # that only changed case isn't deleted after its new version is copied in.
   $plan = New-Object System.Collections.ArrayList
@@ -266,7 +266,7 @@ function Invoke-Apply([string]$ReleaseDir, [string]$ProjectDir) {
   if ($saved.Count -gt 0) {
     Write-Host ''
     if ($oldVersion) {
-      Write-Host "You had changed these RW files. They have the new versions now, and your copies are in ${backup}:"
+      Write-Host "You had changed these Rider files. They have the new versions now, and your copies are in ${backup}:"
     } else {
       Write-Host "These files changed. Without tools/rider-files.txt the updater can't tell whether you edited them, so your copies are in ${backup}:"
     }

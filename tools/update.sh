@@ -5,8 +5,8 @@
 # In VS Code you can also run it from Terminal > Run Task > Update Rider.
 # tools/update.ps1 does the same on Windows.
 #
-# It replaces RW's own files (listed in tools/rider-files.txt) and leaves everything else alone:
-# custom/, your .vscode settings, and any files you added. If you changed one of RW's files,
+# It replaces Rider's own files (listed in tools/rider-files.txt) and leaves everything else alone:
+# custom/, your .vscode settings, and any files you added. If you changed one of Rider's files,
 # your copy is saved in rider-backup/ before it's replaced.
 #
 # After downloading, it runs the new release's copy of this script to do the update, so changes
@@ -131,7 +131,7 @@ apply() {
     exit 0
   fi
 
-  # RW's files in the new and old versions, then the project's copies of them right now
+  # Rider's files in the new and old versions, then the project's copies of them right now
   file_list "$release/tools/rider-files.txt" > "$work/new.txt"
   if [ -f tools/rider-files.txt ]; then
     file_list tools/rider-files.txt > "$work/old.txt"
@@ -144,7 +144,7 @@ apply() {
     fi
   done > "$work/current.txt"
 
-  # What to do with each file. A copy that matches the old version is RW's, so it's replaced
+  # What to do with each file. A copy that matches the old version is Rider's, so it's replaced
   # (or removed) as is; anything else is saved to rider-backup first. Removals go first, so a file
   # that only changed case on a Mac isn't deleted after its new version is copied in.
   awk -v newlist="$work/new.txt" -v oldlist="$work/old.txt" '
@@ -232,7 +232,7 @@ apply() {
   if [ -s "$work/saved.txt" ]; then
     echo
     if [ -n "$old_version" ]; then
-      echo "You had changed these RW files. They have the new versions now, and your copies are in $backup:"
+      echo "You had changed these Rider files. They have the new versions now, and your copies are in $backup:"
     else
       echo "These files changed. Without tools/rider-files.txt the updater can't tell whether you edited them, so your copies are in $backup:"
     fi

@@ -18,6 +18,11 @@ motor_group right_chassis(right_1, right_2, right_3);
 inertial imu(PORT7);
 rotation horiz_tracker(PORT8, false);
 rotation vert_tracker(PORT9, false);
+// placeholders, keep on 21
+distance dist_front(PORT21);
+distance dist_back(PORT21);
+distance dist_left(PORT21);
+distance dist_right(PORT21);
 
 // example mech
 motor lift_left(PORT10, ratio18_1, true);
@@ -36,3 +41,8 @@ double horiz_tracker_diam = 2.0;
 double horiz_tracker_offset = 0.0;
 double vert_tracker_diam = 2.0;
 double vert_tracker_offset = 0.0;
+
+double dist_front_off = 0.0;
+double dist_back_off = 0.0;
+double dist_left_off = 0.0;
+double dist_right_off = 0.0;

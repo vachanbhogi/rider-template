@@ -22,16 +22,16 @@ static void output(double l, double r) {
 
 void driverCurvature(double throttle_stick, double steer_stick, double curve, double deadband) {
     double throttle = curveStick(throttle_stick, curve, deadband);
-    double turn = curveStick(steer_stick, curve * 0.3, deadband);
+    double turn = curveStick(steer_stick, curve * 0.375, deadband);
 
     // continuous quick turn blend
     double quick_blend = 1.0 - fmin(1.0, fabs(throttle) / 1.5);
-    double quick_l = 0.5 * turn;
-    double quick_r = -0.5 * turn;
+    double quick_l = 0.75 * turn;
+    double quick_r = -0.75 * turn;
 
     // curvature steering
-    double curve_gain = 1.30;
-    double eff = fmax(fabs(throttle), 12.0 * 0.20);
+    double curve_gain = 1.05;
+    double eff = fabs(throttle);
     double curve_l = throttle + eff * (turn / 12.0) * curve_gain;
     double curve_r = throttle - eff * (turn / 12.0) * curve_gain;
 
